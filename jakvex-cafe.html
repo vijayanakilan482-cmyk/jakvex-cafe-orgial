@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakvex Cafe – Tamil Nadu Food Menu, Daily Offers & Billing</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d62828;--orange:#f77f00;--blue:#0b3c8c;--sky:#e8f0fd;--cream:#fff8f0;--ink:#1b1b2f;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mukta',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2,h3,.brand{font-family:'Baloo 2','Mukta',system-ui,sans-serif}
+header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:10;border-bottom:5px solid var(--orange)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{font-size:1.9rem;font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--orange)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;border:2px solid transparent;color:#fff;font:600 1rem 'Mukta',sans-serif;padding:8px 16px;border-radius:30px;cursor:pointer}
+nav button:hover{border-color:var(--orange)}
+nav button.on{background:var(--red);border-color:var(--red)}
+nav .cnt{background:var(--orange);color:#fff;border-radius:20px;padding:0 8px;margin-left:6px;font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hero{background:linear-gradient(120deg,var(--red),var(--orange));color:#fff;padding:36px 16px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1}
+.hero p{max-width:640px;margin:10px auto 0;font-size:1.1rem}
+main{max-width:1200px;margin:auto;padding:22px 16px 60px}
+.page{display:none}.page.on{display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tools input{flex:1;min-width:200px;padding:10px 14px;border:2px solid var(--blue);border-radius:30px;font:1rem 'Mukta',sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:2px solid var(--blue);background:#fff;color:var(--blue);padding:6px 14px;border-radius:30px;font:600 .95rem 'Mukta',sans-serif;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.food{background:var(--card);border-radius:16px;overflow:hidden;border:2px solid #f1e3d3;display:flex;flex-direction:column}
+.pic{aspect-ratio:16/10;display:grid;place-items:center;font-size:4.6rem;background:linear-gradient(135deg,var(--sky),#ffe2c4);position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.food .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.food h3{font-size:1.15rem;color:var(--blue);line-height:1.2}
+.ta{color:var(--red);font-weight:600;font-size:.95rem}
+.tag{font-size:.8rem;color:#555}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.price{font:800 1.3rem 'Baloo 2',sans-serif;color:var(--red)}
+.add{background:var(--orange);color:#fff;border:0;padding:8px 14px;border-radius:30px;font:600 .95rem 'Mukta',sans-serif;cursor:pointer}
+.add:hover{background:var(--red)}
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.offer{background:#fff;border-radius:16px;border:2px solid var(--blue);padding:18px;position:relative}
+.offer.today{background:var(--blue);color:#fff;border-color:var(--red);box-shadow:0 0 0 4px var(--orange)}
+.offer .day{font:700 1.4rem 'Baloo 2',sans-serif;color:var(--red)}
+.offer.today .day{color:var(--orange)}
+.offer .pct{font:800 2.4rem 'Baloo 2',sans-serif;line-height:1;margin:6px 0}
+.badge{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border-radius:20px;padding:2px 12px;font-weight:600;font-size:.85rem}
+.bill{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+@media(max-width:800px){.bill{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;border:2px solid #f1e3d3;padding:18px}
+.panel h2{color:var(--blue);margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;background:var(--blue);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #eee;vertical-align:middle}
+.q{display:inline-flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:1.1rem;cursor:pointer}
+.del{background:none;border:0;color:var(--red);font-size:1.2rem;cursor:pointer}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.f label{font-weight:600;color:var(--blue)}
+.f input,.f select{padding:9px 12px;border:2px solid #cdd8ee;border-radius:10px;font:1rem 'Mukta',sans-serif}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .tot{border-top:3px double var(--blue);margin-top:6px;padding-top:8px;font:800 1.5rem 'Baloo 2',sans-serif;color:var(--red)}
+.disc{color:#0a7a3b;font-weight:600}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{border:0;border-radius:30px;padding:11px 20px;font:600 1rem 'Mukta',sans-serif;cursor:pointer;color:#fff}
+.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.gray{background:#777}
+.empty{text-align:center;color:#777;padding:26px}
+footer{background:var(--blue);color:#fff;text-align:center;padding:16px;border-top:5px solid var(--orange)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;transition:transform .25s;z-index:30}
+#toast.show{transform:translateX(-50%)}
+#receipt{display:none}
+@media print{body *{visibility:hidden}#receipt,#receipt *{visibility:visible}#receipt{display:block;position:absolute;left:0;top:0;width:100%;padding:20px;color:#000}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Jakvex <span>Cafe</span></div>
+  <nav id="nav">
+    <button data-p="menu" class="on">Menu</button>
+    <button data-p="offers">Daily Offers</button>
+    <button data-p="billing">Billing<span class="cnt" id="cnt">0</span></button>
+  </nav>
+</div></header>
+
+<section class="hero">
+  <h1>Taste of Tamil Nadu, served fresh</h1>
+  <p>From Chennai idlis to Madurai parotta, Chettinad chicken to Thanjavur sweets – every Tamil classic in one place.</p>
+</section>
+
+<main>
+  <!-- MENU PAGE -->
+  <div class="page on" id="menu">
+    <div class="tools"><input id="q" type="search" placeholder="Search food… (e.g. dosa, தோசை, biryani)" aria-label="Search food"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- OFFERS PAGE -->
+  <div class="page" id="offers">
+    <h2 style="color:var(--blue);margin-bottom:4px">Daily Offers</h2>
+    <p style="margin-bottom:16px">A new offer every day. Today's offer is highlighted and applied automatically in Billing.</p>
+    <div class="offers" id="offerGrid"></div>
+  </div>
+
+  <!-- BILLING PAGE -->
+  <div class="page" id="billing">
+    <div class="bill">
+      <div class="panel">
+        <h2>Current Bill</h2>
+        <div id="billBody"></div>
+      </div>
+      <div class="panel">
+        <h2>Customer & Total</h2>
+        <div class="f"><label for="cust">Customer name</label><input id="cust" placeholder="Walk-in customer"></div>
+        <div class="f"><label for="tbl">Table / Order type</label>
+          <select id="tbl"><option>Dine-in</option><option>Takeaway</option><option>Parcel</option><option>Home delivery</option></select></div>
+        <div class="f"><label for="applyOffer">Today's offer</label>
+          <select id="applyOffer"><option value="1">Apply automatically</option><option value="0">Do not apply</option></select></div>
+        <div class="sum" id="sum"></div>
+        <div class="btns">
+          <button class="btn red" id="print">Print bill</button>
+          <button class="btn blue" id="go">Back to menu</button>
+          <button class="btn gray" id="clear">Clear bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="receipt"></div>
+<footer>© Jakvex Cafe · Prices in ₹ · GST 5% added at billing</footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* ---------- MENU DATA ----------
+   [English name, Tamil name, category, price ₹, emoji, image URL (optional)]
+   To show a real 4K photo, paste its link as the 6th value of any item, e.g.
+   ["Idli","இட்லி","Tiffin",30,"🍚","https://your-site.com/idli-4k.jpg"] */
+const FOODS=[
+["Idli (2 pcs)","இட்லி","Tiffin",30,"🍚"],
+["Ghee Pongal","நெய் பொங்கல்","Tiffin",60,"🥣"],
+["Medu Vada (2 pcs)","மெது வடை","Tiffin",40,"🍩"],
+["Plain Dosa","தோசை","Dosa",50,"🥞"],
+["Masala Dosa","மசாலா தோசை","Dosa",75,"🌯"],
+["Ghee Roast","நெய் ரோஸ்ட்","Dosa",85,"🥞"],
+["Podi Dosa","பொடி தோசை","Dosa",70,"🥞"],
+["Onion Uttapam","வெங்காய ஊத்தப்பம்","Dosa",70,"🥘"],
+["Kal Dosa (2 pcs)","கல் தோசை","Dosa",60,"🥞"],
+["Poori Masala","பூரி மசாலா","Tiffin",70,"🫓"],
+["Kuzhi Paniyaram","குழிப்பணியாரம்","Tiffin",55,"🧆"],
+["Idiyappam with Kurma","இடியாப்பம்","Tiffin",65,"🍜"],
+["Veg Meals","சைவ சாப்பாடு","Meals",120,"🍛"],
+["Chettinad Non-Veg Meals","அசைவ சாப்பாடு","Meals",190,"🍛"],
+["Curd Rice","தயிர் சாதம்","Meals",50,"🍚"],
+["Sambar Rice","சாம்பார் சாதம்","Meals",70,"🍲"],
+["Lemon Rice","எலுமிச்சை சாதம்","Meals",60,"🍋"],
+["Tamarind Rice","புளியோதரை","Meals",65,"🍚"],
+["Chicken Biryani","சிக்கன் பிரியாணி","Biryani",190,"🍗"],
+["Mutton Biryani","மட்டன் பிரியாணி","Biryani",260,"🍖"],
+["Dindigul Thalappakatti Biryani","திண்டுக்கல் பிரியாணி","Biryani",240,"🍛"],
+["Veg Biryani","வெஜ் பிரியாணி","Biryani",130,"🥗"],
+["Egg Biryani","முட்டை பிரியாணி","Biryani",150,"🥚"],
+["Chicken 65","சிக்கன் 65","Non-Veg",160,"🍗"],
+["Chettinad Chicken Curry","செட்டிநாடு சிக்கன்","Non-Veg",180,"🍲"],
+["Mutton Chukka","மட்டன் சுக்கா","Non-Veg",250,"🥩"],
+["Fish Fry (Vanjaram)","மீன் வறுவல்","Non-Veg",220,"🐟"],
+["Pepper Chicken","மிளகு சிக்கன்","Non-Veg",175,"🍗"],
+["Nattu Kozhi Kuzhambu","நாட்டுக்கோழி குழம்பு","Non-Veg",210,"🍲"],
+["Kothu Parotta","கொத்து பரோட்டா","Parotta",110,"🍳"],
+["Madurai Parotta (2 pcs)","மதுரை பரோட்டா","Parotta",50,"🫓"],
+["Egg Kothu Parotta","முட்டை கொத்து பரோட்டா","Parotta",130,"🍳"],
+["Chilli Parotta","சில்லி பரோட்டா","Parotta",120,"🌶️"],
+["Mini Tiffin Combo","மினி டிபன்","Snacks",90,"🍽️"],
+["Medu Vada Sambar","வடை சாம்பார்","Snacks",50,"🍩"],
+["Murukku","முறுக்கு","Snacks",30,"🥨"],
+["Bajji (Banana / Onion)","பஜ்ஜி","Snacks",40,"🍤"],
+["Sundal","சுண்டல்","Snacks",35,"🫘"],
+["Filter Coffee","ஃபில்டர் காபி","Beverages",25,"☕"],
+["Masala Tea","மசாலா டீ","Beverages",20,"🍵"],
+["Jigarthanda","ஜிகர்தண்டா","Beverages",70,"🥤"],
+["Panneer Soda","பன்னீர் சோடா","Beverages",30,"🥤"],
+["Nannari Sarbath","நன்னாரி சர்பத்","Beverages",35,"🍹"],
+["Buttermilk","மோர்","Beverages",20,"🥛"],
+["Tender Coconut","இளநீர்","Beverages",45,"🥥"],
+["Kesari","கேசரி","Sweets",40,"🍮"],
+["Payasam","பாயசம்","Sweets",50,"🍯"],
+["Thirunelveli Halwa","அல்வா","Sweets",60,"🍬"],
+["Gulab Jamun (2 pcs)","குலாப் ஜாமூன்","Sweets",50,"🟤"],
+["Mysore Pak","மைசூர் பாக்","Sweets",45,"🟨"]
+];
+const CATS=["All","Tiffin","Dosa","Meals","Biryani","Non-Veg","Parotta","Snacks","Beverages","Sweets"];
+
+/* ---------- DAILY OFFERS (0 = Sunday) ---------- */
+const OFFERS=[
+{d:0,day:"Sunday",title:"Family Feast Day",pct:10,cat:"All",min:500,txt:"10% off on the whole bill above ₹500."},
+{d:1,day:"Monday",title:"Tiffin Monday",pct:15,cat:"Tiffin",min:0,txt:"15% off on all tiffin items."},
+{d:2,day:"Tuesday",title:"Biryani Tuesday",pct:10,cat:"Biryani",min:0,txt:"10% off on every biryani."},
+{d:3,day:"Wednesday",title:"Meals Wednesday",pct:12,cat:"Meals",min:0,txt:"12% off on all meals and rice varieties."},
+{d:4,day:"Thursday",title:"Dosa Thursday",pct:15,cat:"Dosa",min:0,txt:"15% off on all dosa varieties."},
+{d:5,day:"Friday",title:"Non-Veg Friday",pct:10,cat:"Non-Veg",min:0,txt:"10% off on chicken, mutton and fish dishes."},
+{d:6,day:"Saturday",title:"Snack & Sip Saturday",pct:20,cat:"Beverages",min:0,txt:"20% off on all beverages."}
+];
+const today=new Date().getDay();
+const todayOffer=OFFERS.find(o=>o.d===today);
+
+/* ---------- STATE ---------- */
+let cart={},cat="All",term="";
+try{cart=JSON.parse(localStorage.getItem("jakvexCart")||"{}")}catch(e){}
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem("jakvexCart",JSON.stringify(cart))}catch(e){}};
+const inr=n=>"₹"+n.toFixed(2);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1600)}
+
+/* ---------- NAVIGATION ---------- */
+function show(p){
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.id===p));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  if(p==="billing")renderBill();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.p)};
+$("#go").onclick=()=>show("menu");
+
+/* ---------- MENU ---------- */
+function renderChips(){
+  $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;renderChips();renderMenu()}};
+$("#q").oninput=e=>{term=e.target.value.trim().toLowerCase();renderMenu()};
+function renderMenu(){
+  const list=FOODS.map((f,i)=>({f,i})).filter(({f})=>(cat==="All"||f[2]===cat)&&(!term||(f[0]+f[1]+f[2]).toLowerCase().includes(term)));
+  $("#grid").innerHTML=list.length?list.map(({f,i})=>`
+  <article class="food">
+    <div class="pic" aria-hidden="true">${f[4]}${f[5]?`<img src="${f[5]}" alt="${f[0]}" loading="lazy" onerror="this.remove()">`:""}</div>
+    <div class="body">
+      <h3>${f[0]}</h3><div class="ta">${f[1]}</div><div class="tag">${f[2]}</div>
+      <div class="row"><span class="price">₹${f[3]}</span><button class="add" data-i="${i}">Add to bill</button></div>
+    </div></article>`).join(""):`<div class="empty">No food found. Try another name.</div>`;
+}
+$("#grid").onclick=e=>{const b=e.target.closest(".add");if(b){const i=b.dataset.i;cart[i]=(cart[i]||0)+1;save();updateCount();toast(FOODS[i][0]+" added")}};
+function updateCount(){$("#cnt").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+
+/* ---------- OFFERS PAGE ---------- */
+$("#offerGrid").innerHTML=OFFERS.map(o=>`
+<div class="offer ${o.d===today?"today":""}">
+  ${o.d===today?'<span class="badge">Today</span>':""}
+  <div class="day">${o.day}</div>
+  <h3>${o.title}</h3>
+  <div class="pct">${o.pct}% OFF</div>
+  <p>${o.txt}</p>
+</div>`).join("");
+
+/* ---------- BILLING ---------- */
+function calc(){
+  const rows=Object.keys(cart).map(i=>({i,f:FOODS[i],q:cart[i]}));
+  const sub=rows.reduce((s,r)=>s+r.f[3]*r.q,0);
+  let disc=0;
+  if($("#applyOffer").value==="1"&&todayOffer&&sub>=todayOffer.min){
+    const base=todayOffer.cat==="All"?sub:rows.filter(r=>r.f[2]===todayOffer.cat).reduce((s,r)=>s+r.f[3]*r.q,0);
+    disc=base*todayOffer.pct/100;
+  }
+  const gst=(sub-disc)*0.05;
+  return{rows,sub,disc,gst,total:sub-disc+gst};
+}
+function renderBill(){
+  const c=calc();
+  $("#billBody").innerHTML=c.rows.length?`<table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th><th></th></tr></thead><tbody>${
+    c.rows.map(r=>`<tr><td>${r.f[0]}<br><small class="ta">${r.f[1]}</small></td>
+    <td><span class="q"><button data-a="-" data-i="${r.i}" aria-label="Decrease">−</button>${r.q}<button data-a="+" data-i="${r.i}" aria-label="Increase">+</button></span></td>
+    <td>₹${r.f[3]}</td><td>₹${r.f[3]*r.q}</td>
+    <td><button class="del" data-a="x" data-i="${r.i}" aria-label="Remove">✕</button></td></tr>`).join("")}</tbody></table>`
+    :`<div class="empty">Your bill is empty. Go to the menu and add some food.</div>`;
+  $("#sum").innerHTML=`
+    <div><span>Subtotal</span><span>${inr(c.sub)}</span></div>
+    <div class="disc"><span>${todayOffer&&c.disc?todayOffer.title+" ("+todayOffer.pct+"%)":"Offer discount"}</span><span>− ${inr(c.disc)}</span></div>
+    <div><span>GST 5%</span><span>${inr(c.gst)}</span></div>
+    <div class="tot"><span>Total</span><span>${inr(Math.round(c.total*100)/100)}</span></div>`;
+  updateCount();
+}
+$("#billBody").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=b.dataset.i,a=b.dataset.a;
+  if(a==="+")cart[i]++;
+  if(a==="-"&&--cart[i]<=0)delete cart[i];
+  if(a==="x")delete cart[i];
+  save();renderBill();
+};
+$("#applyOffer").onchange=renderBill;
+$("#clear").onclick=()=>{if(Object.keys(cart).length&&confirm("Clear the whole bill?")){cart={};save();renderBill()}};
+$("#print").onclick=()=>{
+  const c=calc();if(!c.rows.length){toast("Add some food first");return}
+  const no="JV"+Date.now().toString().slice(-6);
+  $("#receipt").innerHTML=`<h2 style="text-align:center">Jakvex Cafe</h2>
+  <p style="text-align:center">Tamil Nadu Food · Bill No: ${no}</p>
+  <p>Date: ${new Date().toLocaleString("en-IN")}<br>Customer: ${$("#cust").value||"Walk-in customer"} · ${$("#tbl").value}</p><hr>
+  <table style="width:100%">${c.rows.map(r=>`<tr><td>${r.f[0]} × ${r.q}</td><td style="text-align:right">₹${r.f[3]*r.q}</td></tr>`).join("")}</table><hr>
+  <table style="width:100%"><tr><td>Subtotal</td><td style="text-align:right">${inr(c.sub)}</td></tr>
+  <tr><td>Offer discount</td><td style="text-align:right">− ${inr(c.disc)}</td></tr>
+  <tr><td>GST 5%</td><td style="text-align:right">${inr(c.gst)}</td></tr>
+  <tr><td><b>Total</b></td><td style="text-align:right"><b>${inr(Math.round(c.total*100)/100)}</b></td></tr></table>
+  <p style="text-align:center;margin-top:14px">நன்றி! Thank you, visit again.</p>`;
+  window.print();
+};
+
+renderChips();renderMenu();updateCount();
+</script>
+</body>
+</html>
